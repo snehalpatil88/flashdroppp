@@ -1,0 +1,12 @@
+version: '3.9'
+services:
+  backend:
+    build: ./backend
+    ports: ["4000:4000"]
+    environment: [PORT=4000, NODE_ENV=production]
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: ["3000:80"]
+    depends_on: [backend]
+    restart: unless-stopped
